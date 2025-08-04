@@ -1,0 +1,116 @@
+<?xml version="1.0" ?>
+<robot name="vp6242">
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://vp6242_description/base_link.dae" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <link name="J1">
+    <visual>
+      <origin xyz="0 0 130" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://vp6242_description/J1.dae" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="J1"/>
+    <origin xyz="0 0 130" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" lower="-3.14" upper="3.14" velocity="1.0"/>
+  </joint>
+
+  <link name="J2">
+    <visual>
+      <origin xyz="0 0 50" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://vp6242_description/J2.dae" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="joint2" type="revolute">
+    <parent link="J1"/>
+    <child link="J2"/>
+    <origin xyz="0 0 50" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="10" lower="-3.14" upper="3.14" velocity="1.0"/>
+  </joint>
+
+  <link name="J3">
+    <visual>
+      <origin xyz="0 0 100" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://vp6242_description/J3.dae" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="joint3" type="revolute">
+    <parent link="J2"/>
+    <child link="J3"/>
+    <origin xyz="0 0 100" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="10" lower="-3.14" upper="3.14" velocity="1.0"/>
+  </joint>
+
+  <link name="J4">
+    <visual>
+      <origin xyz="0 0 50" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://vp6242_description/J4.dae" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="joint4" type="revolute">
+    <parent link="J3"/>
+    <child link="J4"/>
+    <origin xyz="0 0 50" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit effort="10" lower="-3.14" upper="3.14" velocity="1.0"/>
+  </joint>
+
+  <link name="J5">
+    <visual>
+      <origin xyz="0 0 30" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://vp6242_description/J5.dae" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="joint5" type="revolute">
+    <parent link="J4"/>
+    <child link="J5"/>
+    <origin xyz="0 0 30" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="10" lower="-3.14" upper="3.14" velocity="1.0"/>
+  </joint>
+
+  <link name="J6">
+    <visual>
+      <origin xyz="0 0 30" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://vp6242_description/J6.dae" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="joint6" type="revolute">
+    <parent link="J5"/>
+    <child link="J6"/>
+    <origin xyz="0 0 30" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" lower="-3.14" upper="3.14" velocity="1.0"/>
+  </joint>
+
+</robot>
+
